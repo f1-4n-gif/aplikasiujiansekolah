@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Aplikasi Ujian Sekolah</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @keyframes float {
+            0% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-8px) scale(1.03); }
+            100% { transform: translateY(0px) scale(1); }
+        }
+        .animate-float {
+            animation: float 3.5s ease-in-out infinite;
+        }
+        @keyframes scan {
+            0% { top: 0; }
+            50% { top: 100%; }
+            100% { top: 0; }
+        }
+        .animate-scan {
+            animation: scan 2s linear infinite;
+        }
+        /* Hide scrollbar for cleaner look */
+        ::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+        /* Prevent text selection */
+        .select-none {
+            user-select: none;
+            -webkit-user-select: none;
+        }
+    </style>
+</head>
+<body class="flex justify-center bg-black min-h-[100dvh] font-sans select-none">
+    
+    <!-- Container Utama -->
+    <div class="w-full max-w-md h-[100dvh] bg-slate-50 relative overflow-hidden flex flex-col shadow-2xl">
+        
+        <!-- ============================================== -->
+        <!-- SCREEN: LOGIN -->
+        <!-- ============================================== -->
+        <div id="screen-login" class="flex-1 flex flex-col bg-white pt-6">
+            <div class="flex-1 flex flex-col justify-center items-center px-8 pb-12">
+                
+                <!-- Logo -->
+                <div class="flex flex-col items-center justify-center mb-10">
+                    <div class="relative flex items-center justify-center w-28 h-28">
+                        <img 
+                            src="https://i.ibb.co.com/JWy6dhzM/LOGO-SMP6-1-removebg-preview.png"
+                            alt="Logo SMPN 6 Manokwari"
+                            onerror="this.onerror=null; this.outerHTML='<div class=\'flex items-center justify-center bg-white rounded-full border-2 border-blue-600 w-24 h-24\'><i data-lucide=\'shield-check\' class=\'text-blue-700 w-12 h-12\'></i></div>'"
+                            class="w-28 h-28 object-contain animate-float drop-shadow-xl"
+                        />
+                    </div>
+                    <div class="mt-3 text-center px-2">
+                        <h2 class="text-blue-900 font-black text-lg tracking-wide leading-tight">APLIKASI UJIAN SEKOLAH</h2>
+                        <p class="text-slate-700 text-[15px] font-bold uppercase tracking-wider mt-1">SMP NEGERI 6 MANOKWARI</p>
+                    </div>
+                </div>
+                
+                <div class="w-full">
+                    <div class="mb-8 text-center">
+                        <h3 class="text-xl font-bold text-slate-800 mb-2">Masuk Ujian</h3>
+                        <p class="text-sm text-slate-500">Silakan masukkan kata sandi sesi Anda</p>
+                    </div>
+
+                    <form id="form-login" class="space-y-6 w-full" onsubmit="handleLogin(event)">
+                        <div class="relative group">
+                            <div class="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none">
+                                <i data-lucide="lock" class="w-5 h-5 text-slate-400 transition-colors" id="icon-lock"></i>
+                            </div>
+                            <input
+                                type="password"
+                                id="input-password"
+                                placeholder="Kata Sandi..."
+                                oninput="hideLoginError()"
+                                class="w-full pl-12 pr-4 py-4 rounded-2xl border-2 border-slate-200 focus:border-blue-600 focus:outline-none focus:ring-0 transition-all text-slate-800 bg-slate-50 font-medium text-lg placeholder-slate-400"
+                                required
+                            />
+                        </div>
+                        
+                        <p id="error-login" class="text-red-500 text-sm font-bold text-center -mt-4 animate-pulse hidden">
+                            Kata sandi salah! Silakan coba lagi.
+                        </p>
+                        
+                        <button
+                            type="submit"
+                            class="w-full py-4 rounded-2xl bg-blue-600 text-white font-bold text-base shadow-[0_4px_14px_0_rgba(37,99,235,0.39)] hover:bg-blue-700 active:scale-95 transition-all flex justify-center items-center gap-2"
+                        >
+                            Masuk Aplikasi
+                            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <div class="absolute bottom-8 text-center w-full left-0">
+                    <p class="text-slate-400 text-xs font-semibold">Versi 14.0.0 • Sistem Terintegrasi</p>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ============================================== -->
+        <!-- SCREEN: HOME -->
+        <!-- ============================================== -->
+        <div id="screen-home" class="flex-1 flex flex-col bg-slate-100 pb-[80px] hidden">
+            <!-- Top App Bar -->
+            <div class="bg-blue-700 shadow-sm z-10 rounded-b-2xl pb-4">
+                <div class="px-5 pt-6 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="relative flex items-center justify-center w-12 h-12">
+                            <img src="https://i.ibb.co.com/JWy6dhzM/LOGO-SMP6-1-removebg-preview.png" class="w-10 h-10 object-contain animate-float drop-shadow-xl" />
+                        </div>
+                        <div>
+                            <h1 class="text-sm font-bold text-white tracking-wide leading-tight">APLIKASI UJIAN SEKOLAH</h1>
+                            <p class="text-xs text-blue-200 font-medium tracking-wider mt-0.5">SMP NEGERI 6 MANOKWARI</p>
+                        </div>
+                    </div>
+                    <button 
+                        onclick="keluarAplikasi()"
+                        class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-white active:scale-95 transition-transform shadow-md border border-blue-500 hover:bg-red-500 hover:border-red-500 group"
+                        title="Keluar"
+                    >
+                        <i data-lucide="log-out" class="w-4 h-4 ml-1 group-hover:scale-110 transition-transform"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="flex-1 overflow-y-auto px-5 pt-6 pb-4 space-y-5">
+                <div>
+                    <h2 class="text-2xl font-black text-slate-800"><span id="txt-greeting">Selamat Pagi</span>,</h2>
+                    <p class="text-slate-500 font-medium">Selamat datang di portal ujian CBT.</p>
+                </div>
+
+                <div class="bg-white rounded-3xl p-5 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 flex justify-between items-center">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-blue-50 rounded-2xl flex items-center justify-center text-blue-600">
+                            <i data-lucide="calendar" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500 font-bold uppercase tracking-wider mb-0.5">IP Server Ujian</p>
+                            <p id="txt-server-ip" class="text-sm font-bold text-slate-800 font-mono">192.168.0.100</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-amber-100 rounded-2xl p-4 flex items-start gap-3 border border-amber-200">
+                    <i data-lucide="info" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
+                    <div>
+                        <h3 class="text-sm font-bold text-amber-900">Persiapan Ujian</h3>
+                        <p class="text-xs text-amber-800 mt-1 leading-relaxed font-medium">
+                            Pastikan baterai perangkat Anda mencukupi dan jangan keluar dari aplikasi selama ujian berlangsung.
+                        </p>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-sm font-bold text-slate-800 mb-3 ml-1">Metode Masuk Ujian</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <button onclick="openQrModal()" class="bg-white p-5 rounded-3xl shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 flex flex-col items-center justify-center gap-3 active:scale-95 transition-all">
+                            <div class="w-14 h-14 bg-indigo-50 rounded-full flex items-center justify-center text-indigo-600">
+                                <i data-lucide="qr-code" class="w-7 h-7"></i>
+                            </div>
+                            <span class="text-sm font-bold text-slate-700">Scan QR</span>
+                        </button>
+
+                        <button onclick="openIpModal()" class="bg-white p-5 rounded-3xl shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-100 flex flex-col items-center justify-center gap-3 active:scale-95 transition-all">
+                            <div class="w-14 h-14 bg-emerald-50 rounded-full flex items-center justify-center text-emerald-600">
+                                <i data-lucide="link" class="w-7 h-7"></i>
+                            </div>
+                            <span class="text-sm font-bold text-slate-700">Input IP Server</span>
+                        </button>
+
+                        <button onclick="mulaiUjian()" class="col-span-2 bg-blue-600 p-5 rounded-3xl shadow-[0_4px_20px_rgba(37,99,235,0.25)] flex items-center justify-between active:scale-95 transition-all group mt-2">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center text-white backdrop-blur-sm">
+                                    <i data-lucide="monitor-play" class="w-6 h-6"></i>
+                                </div>
+                                <div class="text-left">
+                                    <h4 class="text-lg font-bold text-white">Mulai E-Ujian</h4>
+                                    <p class="text-xs text-blue-100 font-medium mt-0.5">Masuk ke server sekolah</p>
+                                </div>
+                            </div>
+                            <div class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center backdrop-blur-sm">
+                                <i data-lucide="chevron-right" class="w-6 h-6 text-white group-hover:translate-x-1 transition-transform"></i>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ============================================== -->
+        <!-- SCREEN: DEVELOPER / PROFIL -->
+        <!-- ============================================== -->
+        <div id="screen-profile" class="flex-1 flex flex-col bg-slate-50 pb-[80px] hidden">
+            <div class="bg-white shadow-sm z-10">
+                <div class="px-5 py-5 border-b border-slate-100">
+                    <h1 class="text-lg font-bold text-slate-800">Profil & Sistem</h1>
+                </div>
+            </div>
+
+            <div class="flex-1 overflow-y-auto">
+                <div class="bg-white pt-8 pb-6 flex flex-col items-center">
+                    <div class="relative">
+                        <div class="w-24 h-24 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 border-4 border-white shadow-md">
+                            <i data-lucide="user" class="w-12 h-12"></i>
+                        </div>
+                        <div id="wifi-indicator" class="absolute bottom-0 right-0 w-6 h-6 border-2 border-white rounded-full bg-green-500"></div>
+                    </div>
+                    <h2 class="text-xl font-bold text-slate-800 mt-4">Peserta Ujian</h2>
+                    <p id="wifi-status-text" class="text-sm font-bold mt-1 text-emerald-600">
+                        Status: Terhubung WiFi Ujian
+                    </p>
+                </div>
+
+                <div class="px-5 mt-6 mb-2">
+                    <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider ml-1">Informasi Aplikasi</h3>
+                </div>
+
+                <div class="bg-white border-y border-slate-100">
+                    <button onclick="openGuideModal()" class="w-full flex items-center px-5 py-4 border-b border-slate-50 active:bg-slate-50 transition-colors text-left">
+                        <div class="w-10 h-10 bg-emerald-50 rounded-full flex items-center justify-center text-emerald-600 mr-4 shrink-0">
+                            <i data-lucide="book-open" class="w-5 h-5"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="text-base font-bold text-slate-800">Panduan Penggunaan</h4>
+                            <p class="text-sm text-slate-500 mt-0.5">Cara menghubungkan ke server ujian</p>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-5 h-5 text-slate-400"></i>
+                    </button>
+
+                    <div class="flex items-center px-5 py-4 border-b border-slate-50 active:bg-slate-50 transition-colors">
+                        <div class="w-10 h-10 bg-blue-50 rounded-full flex items-center justify-center text-blue-600 mr-4 shrink-0">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="text-base font-bold text-slate-800">Nama Sekolah</h4>
+                            <p class="text-sm text-slate-500 mt-0.5">SMP NEGERI 6 MANOKWARI</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center px-5 py-4 border-b border-slate-50 active:bg-slate-50 transition-colors">
+                        <div class="w-10 h-10 bg-slate-100 rounded-full flex items-center justify-center text-slate-600 mr-4 shrink-0">
+                            <i data-lucide="info" class="w-5 h-5"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="text-base font-bold text-slate-800">Versi Klien</h4>
+                            <p class="text-sm text-slate-500 mt-0.5">Aplikasi Ujian v14.0.0 (Build 2026)</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center px-5 py-4 active:bg-slate-50 transition-colors">
+                        <div class="w-10 h-10 bg-slate-100 rounded-full flex items-center justify-center text-slate-600 mr-4 shrink-0">
+                            <i data-lucide="file-text" class="w-5 h-5"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="text-base font-bold text-slate-800">Pengembang</h4>
+                            <p class="text-sm text-slate-500 mt-0.5">TIM IT SMP NEGERI 6 MANOKWARI</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-10 mb-6 text-center flex flex-col items-center">
+                    <div class="relative flex items-center justify-center w-12 h-12 opacity-40 grayscale mb-3">
+                        <img src="https://i.ibb.co.com/JWy6dhzM/LOGO-SMP6-1-removebg-preview.png" class="w-10 h-10 object-contain" />
+                    </div>
+                    <p class="text-xs font-bold text-slate-400">© 2026 Hak Cipta Dilindungi</p>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ============================================== -->
+        <!-- BOTTOM NAVIGATION -->
+        <!-- ============================================== -->
+        <div id="bottom-nav" class="absolute bottom-0 left-0 w-full bg-[#f8f9fa] flex justify-around items-center px-2 py-3 z-40 pb-safe hidden">
+            <button onclick="switchScreen('home')" class="flex flex-col items-center gap-1 min-w-[64px] active:scale-95 transition-transform">
+                <div id="nav-bg-home" class="px-5 py-1.5 rounded-full transition-colors duration-300 bg-blue-200 text-blue-800">
+                    <i data-lucide="home" class="w-5 h-5"></i>
+                </div>
+                <span id="nav-txt-home" class="text-[11px] font-bold text-blue-800">Beranda</span>
+            </button>
+
+            <button onclick="switchScreen('profile')" class="flex flex-col items-center gap-1 min-w-[64px] active:scale-95 transition-transform">
+                <div id="nav-bg-profile" class="px-5 py-1.5 rounded-full transition-colors duration-300 text-slate-600">
+                    <i data-lucide="user" class="w-5 h-5"></i>
+                </div>
+                <span id="nav-txt-profile" class="text-[11px] font-bold text-slate-600">Profil</span>
+            </button>
+        </div>
+
+
+        <!-- ============================================== -->
+        <!-- MODALS & TOASTS -->
+        <!-- ============================================== -->
+        
+        <!-- Toast Notification -->
+        <div id="toast" class="absolute top-10 left-1/2 -translate-x-1/2 bg-slate-800 text-white px-6 py-3 rounded-full text-sm font-bold z-[70] shadow-xl transition-opacity duration-300 opacity-0 pointer-events-none whitespace-nowrap hidden">
+            Pesan Notifikasi
+        </div>
+
+        <!-- Modal Input IP -->
+        <div id="modal-ip" class="absolute inset-0 bg-black/60 z-[60] items-center justify-center p-4 backdrop-blur-sm hidden flex">
+            <div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl transform transition-all border border-slate-100">
+                <h3 class="text-lg font-bold text-slate-800 mb-2">Pengaturan Server</h3>
+                <p class="text-sm text-slate-500 mb-4">Masukkan IP Address Laptop Server. Sistem menolak URL publik untuk mode offline.</p>
+                
+                <input
+                    type="text"
+                    id="input-ip"
+                    placeholder="Contoh: 192.168.1.100"
+                    oninput="document.getElementById('error-ip').classList.add('hidden')"
+                    class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-600 focus:outline-none font-mono text-lg mb-2 text-center text-slate-800 bg-slate-50"
+                />
+                
+                <p id="error-ip" class="text-red-500 text-xs font-medium mb-4 text-center hidden">Format IP tidak valid!</p>
+                
+                <div class="flex gap-3 mt-6">
+                    <button onclick="closeIpModal()" class="flex-1 py-3.5 rounded-xl bg-slate-100 text-slate-700 font-bold active:bg-slate-200 transition-colors">Batal</button>
+                    <button onclick="saveIp()" class="flex-1 py-3.5 rounded-xl bg-blue-600 text-white font-bold shadow-md hover:bg-blue-700 active:scale-95 transition-all">Simpan IP</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Panduan -->
+        <div id="modal-guide" class="absolute inset-0 bg-black/60 z-[60] items-center justify-center p-4 backdrop-blur-sm hidden flex">
+            <div class="bg-white w-full max-w-sm rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[80vh]">
+                <div class="bg-blue-600 p-5 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center text-white">
+                            <i data-lucide="book-open" class="w-4 h-4"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Panduan Ujian</h3>
+                    </div>
+                </div>
+                
+                <div class="p-6 overflow-y-auto space-y-4 bg-slate-50 flex-1">
+                    <div class="flex gap-3">
+                        <div class="w-6 h-6 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">1</div>
+                        <div>
+                            <h4 class="text-sm font-bold text-slate-800">Koneksi Jaringan</h4>
+                            <p class="text-xs text-slate-600 mt-1">Pastikan HP/Laptop Anda sudah terhubung ke jaringan WiFi lokal sekolah (Offline).</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="w-6 h-6 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">2</div>
+                        <div>
+                            <h4 class="text-sm font-bold text-slate-800">Atur IP Server</h4>
+                            <p class="text-xs text-slate-600 mt-1">Buka menu <b>Beranda</b>. Gunakan fitur <b>Scan QR</b> ke komputer pengawas, atau <b>Input IP Server</b> secara manual.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="w-6 h-6 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">3</div>
+                        <div>
+                            <h4 class="text-sm font-bold text-slate-800">Mulai Ujian</h4>
+                            <p class="text-xs text-slate-600 mt-1">Jika IP server sudah terbaca di layar, tekan tombol biru besar <b>Mulai E-Ujian</b> untuk masuk ke soal.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="w-6 h-6 rounded-full bg-red-100 text-red-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">!</div>
+                        <div>
+                            <h4 class="text-sm font-bold text-red-700">Peringatan</h4>
+                            <p class="text-xs text-slate-600 mt-1">Jangan menekan tombol keluar atau menutup aplikasi secara paksa selama ujian berlangsung, karena akan membunyikan alarm pada perangkat Anda.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="p-4 bg-white border-t border-slate-100">
+                    <button onclick="closeGuideModal()" class="w-full py-3.5 rounded-xl bg-slate-100 text-slate-700 font-bold active:bg-slate-200 transition-colors">
+                        Tutup Panduan
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Scan QR -->
+        <div id="modal-qr" class="absolute inset-0 bg-black z-[60] flex-col hidden flex">
+            <div class="relative flex-1 bg-gray-900 overflow-hidden">
+                <video id="qr-video" autoplay playsinline muted class="w-full h-full object-cover opacity-80"></video>
+                
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                    <div id="qr-frame" class="w-64 h-64 border-4 border-blue-500 shadow-[0_0_50px_rgba(59,130,246,0.3)] rounded-[2rem] relative overflow-hidden transition-colors duration-300">
+                        <div id="qr-scan-line" class="absolute left-0 w-full h-1 bg-blue-400 shadow-[0_0_20px_5px_rgba(59,130,246,0.8)] animate-scan"></div>
+                    </div>
+                    
+                    <p id="qr-error-text" class="text-white mt-8 font-bold bg-red-600/90 px-6 py-3 rounded-full text-sm text-center shadow-lg border border-red-400 animate-pulse hidden">
+                        Error Message
+                    </p>
+                    <p id="qr-info-text" class="text-white mt-8 font-medium bg-black/50 px-4 py-2 rounded-full text-sm">
+                        Arahkan QR Code IP Server ke dalam bingkai
+                    </p>
+                </div>
+            </div>
+            
+            <div class="bg-black py-8 px-6 pb-12 rounded-t-3xl border-t border-slate-800 -mt-6 relative z-10 flex flex-col items-center">
+                <h3 class="text-white font-bold mb-6">Pemindai QR Code</h3>
+                <button onclick="stopScan()" class="w-full max-w-xs py-4 bg-red-600 text-white font-bold rounded-2xl active:scale-95 transition-transform">
+                    Batal Scan
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Script Utama (Logika Vanilla JS) -->
+    <script>
+        // Inisialisasi Ikon Lucide
+        lucide.createIcons();
+
+        // State Variabel
+        let serverIp = '192.168.0.100';
+        let mediaStream = null;
+        let isScanning = false;
+        let scanAnimFrame = null;
+
+        // ==============================================
+        // FUNGSI NAVIGASI LAYAR
+        // ==============================================
+        function switchScreen(screenName) {
+            document.getElementById('screen-login').classList.add('hidden');
+            document.getElementById('screen-home').classList.add('hidden');
+            document.getElementById('screen-profile').classList.add('hidden');
+            
+            if (screenName === 'login') {
+                document.getElementById('screen-login').classList.remove('hidden');
+                document.getElementById('bottom-nav').classList.add('hidden');
+            } else {
+                document.getElementById('screen-' + screenName).classList.remove('hidden');
+                document.getElementById('bottom-nav').classList.remove('hidden');
+                
+                // Update styling navigasi bawah
+                const bgHome = document.getElementById('nav-bg-home');
+                const txtHome = document.getElementById('nav-txt-home');
+                const bgProfile = document.getElementById('nav-bg-profile');
+                const txtProfile = document.getElementById('nav-txt-profile');
+
+                if (screenName === 'home') {
+                    bgHome.className = "px-5 py-1.5 rounded-full transition-colors duration-300 bg-blue-200 text-blue-800";
+                    txtHome.className = "text-[11px] font-bold text-blue-800";
+                    bgProfile.className = "px-5 py-1.5 rounded-full transition-colors duration-300 text-slate-600";
+                    txtProfile.className = "text-[11px] font-bold text-slate-600";
+                } else if (screenName === 'profile') {
+                    bgProfile.className = "px-5 py-1.5 rounded-full transition-colors duration-300 bg-blue-200 text-blue-800";
+                    txtProfile.className = "text-[11px] font-bold text-blue-800";
+                    bgHome.className = "px-5 py-1.5 rounded-full transition-colors duration-300 text-slate-600";
+                    txtHome.className = "text-[11px] font-bold text-slate-600";
+                }
+            }
+        }
+
+        // ==============================================
+        // LOGIKA LOGIN
+        // ==============================================
+        function hideLoginError() {
+            document.getElementById('error-login').classList.add('hidden');
+            document.getElementById('input-password').classList.remove('border-red-500');
+            document.getElementById('input-password').classList.add('border-slate-200', 'focus:border-blue-600');
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const password = document.getElementById('input-password').value;
+            
+            if (password === 'siswa') {
+                hideLoginError();
+                switchScreen('home');
+                updateGreeting();
+                updateWifiStatus();
+            } else {
+                document.getElementById('error-login').classList.remove('hidden');
+                document.getElementById('input-password').classList.add('border-red-500');
+                document.getElementById('input-password').classList.remove('border-slate-200', 'focus:border-blue-600');
+            }
+        }
+
+        function keluarAplikasi() {
+            triggerAlarm();
+            document.getElementById('input-password').value = '';
+            switchScreen('login');
+        }
+
+        // ==============================================
+        // FUNGSI ALARM (TEXT-TO-SPEECH)
+        // ==============================================
+        function triggerAlarm() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const pesan = new SpeechSynthesisUtterance("Mohon jangan keluar dari aplikasi Ujian");
+                pesan.lang = 'id-ID';
+                pesan.volume = 1.0;
+                pesan.rate = 0.9;
+                pesan.pitch = 0.5;
+
+                const voices = window.speechSynthesis.getVoices();
+                const indoVoice = voices.find(voice => voice.lang.includes('id') || voice.lang.includes('ID'));
+                if (indoVoice) pesan.voice = indoVoice;
+
+                window.speechSynthesis.speak(pesan);
+            } else {
+                alert("Mohon jangan keluar dari aplikasi Ujian!");
+            }
+        }
+
+        // ==============================================
+        // PENGATURAN WAKTU & WIFI
+        // ==============================================
+        function updateGreeting() {
+            const hour = new Date().getHours();
+            let greeting = 'Selamat Pagi';
+            if (hour >= 12 && hour < 15) greeting = 'Selamat Siang';
+            else if (hour >= 15 && hour < 18) greeting = 'Selamat Sore';
+            else if (hour >= 18) greeting = 'Selamat Malam';
+            document.getElementById('txt-greeting').innerText = greeting;
+        }
+
+        function updateWifiStatus() {
+            const isConnected = navigator.onLine;
+            const indicator = document.getElementById('wifi-indicator');
+            const statusText = document.getElementById('wifi-status-text');
+
+            if (isConnected) {
+                indicator.className = "absolute bottom-0 right-0 w-6 h-6 border-2 border-white rounded-full bg-green-500";
+                statusText.className = "text-sm font-bold mt-1 text-emerald-600";
+                statusText.innerText = "Status: Terhubung WiFi Ujian";
+            } else {
+                indicator.className = "absolute bottom-0 right-0 w-6 h-6 border-2 border-white rounded-full bg-red-500";
+                statusText.className = "text-sm font-bold mt-1 text-red-500";
+                statusText.innerText = "Status: Terputus dari WiFi";
+            }
+        }
+
+        window.addEventListener('online', updateWifiStatus);
+        window.addEventListener('offline', updateWifiStatus);
+
+        // ==============================================
+        // TOAST NOTIFICATION
+        // ==============================================
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.innerText = message;
+            toast.classList.remove('hidden');
+            
+            // Animasi memudar
+            setTimeout(() => toast.classList.remove('opacity-0'), 10);
+            
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+                setTimeout(() => toast.classList.add('hidden'), 300);
+            }, 3000);
+        }
+
+        // ==============================================
+        // MODAL INPUT IP
+        // ==============================================
+        function openIpModal() {
+            document.getElementById('input-ip').value = serverIp;
+            document.getElementById('error-ip').classList.add('hidden');
+            document.getElementById('modal-ip').classList.remove('hidden');
+        }
+
+        function closeIpModal() {
+            document.getElementById('modal-ip').classList.add('hidden');
+        }
+
+        function saveIp() {
+            const tempIp = document.getElementById('input-ip').value;
+            const ipRegex = /^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)(:\d{1,5})?$/;
+            
+            if (ipRegex.test(tempIp.trim())) {
+                serverIp = tempIp.trim();
+                document.getElementById('txt-server-ip').innerText = serverIp;
+                closeIpModal();
+                showToast("IP Server disimpan: " + serverIp);
+            } else {
+                document.getElementById('error-ip').classList.remove('hidden');
+            }
+        }
+
+        // ==============================================
+        // MODAL PANDUAN
+        // ==============================================
+        function openGuideModal() { document.getElementById('modal-guide').classList.remove('hidden'); }
+        function closeGuideModal() { document.getElementById('modal-guide').classList.add('hidden'); }
+
+        // ==============================================
+        // MULAI UJIAN
+        // ==============================================
+        function mulaiUjian() {
+            if (!serverIp) {
+                openIpModal();
+                document.getElementById('error-ip').innerText = "Silakan atur IP server terlebih dahulu.";
+                document.getElementById('error-ip').classList.remove('hidden');
+            } else {
+                showToast("Menghubungkan ke http://" + serverIp + " ...");
+                // Logika perpindahan ke halaman ujian via webview diimplementasikan di sini
+                // window.location.href = `http://${serverIp}`; 
+            }
+        }
+
+        // ==============================================
+        // QR SCANNER (NATIVE JS)
+        // ==============================================
+        async function openQrModal() {
+            document.getElementById('modal-qr').classList.remove('hidden');
+            document.getElementById('qr-error-text').classList.add('hidden');
+            document.getElementById('qr-info-text').classList.remove('hidden');
+            
+            const frame = document.getElementById('qr-frame');
+            const scanLine = document.getElementById('qr-scan-line');
+            frame.className = "w-64 h-64 border-4 border-blue-500 shadow-[0_0_50px_rgba(59,130,246,0.3)] rounded-[2rem] relative overflow-hidden transition-colors duration-300";
+            scanLine.className = "absolute left-0 w-full h-1 bg-blue-400 shadow-[0_0_20px_5px_rgba(59,130,246,0.8)] animate-scan";
+
+            isScanning = true;
+            const video = document.getElementById('qr-video');
+
+            try {
+                mediaStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+                video.srcObject = mediaStream;
+                video.play();
+
+                if ('BarcodeDetector' in window) {
+                    const barcodeDetector = new window.BarcodeDetector({ formats: ['qr_code'] });
+                    
+                    const detect = async () => {
+                        if (!isScanning) return;
+                        if (video.readyState === video.HAVE_ENOUGH_DATA) {
+                            try {
+                                const barcodes = await barcodeDetector.detect(video);
+                                if (barcodes.length > 0) {
+                                    const qrText = barcodes[0].rawValue.trim();
+                                    const ipRegex = /^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)(:\d{1,5})?$/;
+                                    
+                                    if (ipRegex.test(qrText)) {
+                                        serverIp = qrText;
+                                        document.getElementById('txt-server-ip').innerText = serverIp;
+                                        showToast("IP Server discan: " + serverIp);
+                                        stopScan();
+                                        return;
+                                    } else {
+                                        showQrError("QR Ditolak: Bukan IP Lokal! (" + qrText + ")");
+                                        // Jeda scan sebentar jika salah
+                                        isScanning = false;
+                                        setTimeout(() => { isScanning = true; scanAnimFrame = requestAnimationFrame(detect); }, 3000);
+                                        return;
+                                    }
+                                }
+                            } catch (e) { console.error(e); }
+                        }
+                        scanAnimFrame = requestAnimationFrame(detect);
+                    };
+                    scanAnimFrame = requestAnimationFrame(detect);
+                } else {
+                    showQrError("Perangkat tidak mendukung pemindaian otomatis.");
+                }
+            } catch (err) {
+                console.error("Kamera error", err);
+                showToast("Gagal mengakses kamera. Periksa izin.");
+                stopScan();
+            }
+        }
+
+        function showQrError(msg) {
+            const frame = document.getElementById('qr-frame');
+            const scanLine = document.getElementById('qr-scan-line');
+            const errorText = document.getElementById('qr-error-text');
+            
+            frame.className = "w-64 h-64 border-4 border-red-500 shadow-[0_0_50px_rgba(239,68,68,0.5)] rounded-[2rem] relative overflow-hidden transition-colors duration-300";
+            scanLine.className = "absolute left-0 w-full h-1 bg-red-400 shadow-[0_0_20px_5px_rgba(239,68,68,0.8)] animate-scan";
+            
+            document.getElementById('qr-info-text').classList.add('hidden');
+            errorText.innerText = msg;
+            errorText.classList.remove('hidden');
+
+            setTimeout(() => {
+                if (isScanning) {
+                    frame.className = "w-64 h-64 border-4 border-blue-500 shadow-[0_0_50px_rgba(59,130,246,0.3)] rounded-[2rem] relative overflow-hidden transition-colors duration-300";
+                    scanLine.className = "absolute left-0 w-full h-1 bg-blue-400 shadow-[0_0_20px_5px_rgba(59,130,246,0.8)] animate-scan";
+                    document.getElementById('qr-info-text').classList.remove('hidden');
+                    errorText.classList.add('hidden');
+                }
+            }, 3000);
+        }
+
+        function stopScan() {
+            isScanning = false;
+            if (scanAnimFrame) cancelAnimationFrame(scanAnimFrame);
+            if (mediaStream) {
+                mediaStream.getTracks().forEach(track => track.stop());
+            }
+            document.getElementById('modal-qr').classList.add('hidden');
+        }
+
+    </script>
+</body>
+</html>
